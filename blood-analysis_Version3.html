@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Components Analysis - Linking Chemistry with Data Science</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-full">
+    <header class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-6 py-8">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-4xl font-bold mb-2">🧬 Blood Components Analysis</h1>
+                    <p class="text-xl opacity-90">Linking Chemistry with Data Science</p>
+                </div>
+                <div class="text-6xl pulse-animation">🔬</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-8">
+        <!-- Patient Info Section -->
+        <section class="bg-white rounded-xl shadow-lg p-6 mb-8 card-hover">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                👤 Patient Information
+            </h2>
+            <form id="patientForm" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div>
+                    <label for="patientName" class="block text-sm font-medium text-gray-700 mb-2">Patient Name</label>
+                    <input type="text" id="patientName" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter patient name">
+                </div>
+                <div>
+                    <label for="patientAge" class="block text-sm font-medium text-gray-700 mb-2">Age</label>
+                    <input type="number" id="patientAge" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Age in years">
+                </div>
+                <div>
+                    <label for="patientGender" class="block text-sm font-medium text-gray-700 mb-2">Gender</label>
+                    <select id="patientGender" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <option value="">Select gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                </div>
+            </form>
+        </section>
+
+        <!-- Blood Test Input Section -->
+        <section class="bg-white rounded-xl shadow-lg p-6 mb-8 card-hover">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                🩸 Enter Test Results
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div>
+                    <label for="hemoglobin" class="block text-sm font-medium text-gray-700 mb-2">Hemoglobin (g/dL)</label>
+                    <input type="number" id="hemoglobin" step="0.1" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent" placeholder="12.0-16.0">
+                </div>
+                <div>
+                    <label for="rbc" class="block text-sm font-medium text-gray-700 mb-2">Red Blood Cells (×10⁶/μL)</label>
+                    <input type="number" id="rbc" step="0.01" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent" placeholder="4.5-5.5">
+                </div>
+                <div>
+                    <label for="wbc" class="block text-sm font-medium text-gray-700 mb-2">White Blood Cells (×10³/μL)</label>
+                    <input type="number" id="wbc" step="0.1" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="4.0-11.0">
+                </div>
+                <div>
+                    <label for="platelets" class="block text-sm font-medium text-gray-700 mb-2">Platelets (×10³/μL)</label>
+                    <input type="number" id="platelets" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="150-450">
+                </div>
+                <div>
+                    <label for="glucose" class="block text-sm font-medium text-gray-700 mb-2">Glucose (mg/dL)</label>
+                    <input type="number" id="glucose" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent" placeholder="70-100">
+                </div>
+                <div>
+                    <label for="cholesterol" class="block text-sm font-medium text-gray-700 mb-2">Cholesterol (mg/dL)</label>
+                    <input type="number" id="cholesterol" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent" placeholder="< 200">
+                </div>
+                <div>
+                    <label for="creatinine" class="block text-sm font-medium text-gray-700 mb-2">Creatinine (mg/dL)</label>
+                    <input type="number" id="creatinine" step="0.01" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="0.6-1.2">
+                </div>
+                <div>
+                    <label for="urea" class="block text-sm font-medium text-gray-700 mb-2">Urea (mg/dL)</label>
+                    <input type="number" id="urea" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="7-20">
+                </div>
+            </div>
+            <div class="mt-6 flex justify-center">
+                <button type="button" onclick="analyzeBlood()" class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-3 rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transform hover:scale-105 transition-all duration-200 shadow-lg">
+                    🔬 Analyze Results
+                </button>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <div id="resultsSection" class="hidden">
+            <!-- Analysis Results -->
+            <section class="bg-white rounded-xl shadow-lg p-6 mb-8 card-hover">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    📊 Analysis Results
+                </h2>
+                <div id="analysisResults" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Results will be populated here -->
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="bg-white rounded-xl shadow-lg p-6 mb-8 card-hover">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    📈 Data Visualization
+                </h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div>
+                        <canvas id="bloodChart" width="400" height="300"></canvas>
+                    </div>
+                    <div>
+                        <canvas id="chemistryChart" width="400" height="300"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chemical Analysis -->
+            <section class="bg-white rounded-xl shadow-lg p-6 mb-8 card-hover">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    ⚗️ Chemical Analysis
+                </h2>
+                <div id="chemicalAnalysis" class="space-y-4">
+                    <!-- Chemical analysis will be populated here -->
+                </div>
+            </section>
+
+            <!-- Recommendations -->
+            <section class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    💡 Recommendations & Notes
+                </h2>
+                <div id="recommendations" class="space-y-4">
+                    <!-- Recommendations will be populated here -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        // Normal ranges for blood components
+        const normalRanges = {
+            hemoglobin: { min: 12.0, max: 16.0, unit: 'g/dL' },
+            rbc: { min: 4.5, max: 5.5, unit: '×10⁶/μL' },
+            wbc: { min: 4.0, max: 11.0, unit: '×10³/μL' },
+            platelets: { min: 150, max: 450, unit: '×10³/μL' },
+            glucose: { min: 70, max: 100, unit: 'mg/dL' },
+            cholesterol: { min: 0, max: 200, unit: 'mg/dL' },
+            creatinine: { min: 0.6, max: 1.2, unit: 'mg/dL' },
+            urea: { min: 7, max: 20, unit: 'mg/dL' }
+        };
+
+        function analyzeBlood() {
+            const patientName = document.getElementById('patientName').value;
+            const patientAge = document.getElementById('patientAge').value;
+            const patientGender = document.getElementById('patientGender').value;
+
+            if (!patientName || !patientAge || !patientGender) {
+                showNotification('Please enter all patient information', 'error');
+                return;
+            }
+
+            const bloodData = {
+                hemoglobin: parseFloat(document.getElementById('hemoglobin').value),
+                rbc: parseFloat(document.getElementById('rbc').value),
+                wbc: parseFloat(document.getElementById('wbc').value),
+                platelets: parseFloat(document.getElementById('platelets').value),
+                glucose: parseFloat(document.getElementById('glucose').value),
+                cholesterol: parseFloat(document.getElementById('cholesterol').value),
+                creatinine: parseFloat(document.getElementById('creatinine').value),
+                urea: parseFloat(document.getElementById('urea').value)
+            };
+
+            const missingValues = Object.keys(bloodData).filter(key => isNaN(bloodData[key]));
+            if (missingValues.length > 0) {
+                showNotification('Please enter all test values', 'error');
+                return;
+            }
+
+            document.getElementById('resultsSection').classList.remove('hidden');
+            generateAnalysisResults(bloodData, patientName, patientAge, patientGender);
+            generateCharts(bloodData);
+            generateChemicalAnalysis(bloodData);
+            generateRecommendations(bloodData, patientAge, patientGender);
+
+            document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+            showNotification('Results analyzed successfully!', 'success');
+        }
+
+        function generateAnalysisResults(data, name, age, gender) {
+            const resultsContainer = document.getElementById('analysisResults');
+            resultsContainer.innerHTML = '';
+
+            Object.keys(data).forEach(key => {
+                const value = data[key];
+                const normal = normalRanges[key];
+                const status = getStatus(value, normal);
+                const statusColor = getStatusColor(status);
+                const statusIcon = getStatusIcon(status);
+
+                const resultCard = document.createElement('div');
+                resultCard.className = `bg-gray-50 p-4 rounded-lg border-l-4 ${statusColor}`;
+                resultCard.innerHTML = `
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-semibold text-gray-800">${getEnglishName(key)}</h3>
+                        <span class="text-2xl">${statusIcon}</span>
+                    </div>
+                    <div class="text-2xl font-bold text-gray-900 mb-1">${value} ${normal.unit}</div>
+                    <div class="text-sm text-gray-600">Normal range: ${normal.min}-${normal.max} ${normal.unit}</div>
+                    <div class="text-sm font-medium ${getStatusTextColor(status)} mt-2">${getStatusText(status)}</div>
+                `;
+                resultsContainer.appendChild(resultCard);
+            });
+        }
+
+        function generateCharts(data) {
+            const bloodCtx = document.getElementById('bloodChart').getContext('2d');
+            new Chart(bloodCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['Hemoglobin', 'Red Blood Cells', 'White Blood Cells', 'Platelets'],
+                    datasets: [{
+                        label: 'Current Values',
+                        data: [
+                            (data.hemoglobin / normalRanges.hemoglobin.max) * 100,
+                            (data.rbc / normalRanges.rbc.max) * 100,
+                            (data.wbc / normalRanges.wbc.max) * 100,
+                            (data.platelets / normalRanges.platelets.max) * 100
+                        ],
+                        backgroundColor: 'rgba(99, 102, 241, 0.2)',
+                        borderColor: 'rgba(99, 102, 241, 1)',
+                        pointBackgroundColor: 'rgba(99, 102, 241, 1)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgba(99, 102, 241, 1)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Blood Components (% of max normal)'
+                        }
+                    },
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            max: 120
+                        }
+                    }
+                }
+            });
+
+            const chemCtx = document.getElementById('chemistryChart').getContext('2d');
+            new Chart(chemCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Glucose', 'Cholesterol', 'Creatinine', 'Urea'],
+                    datasets: [{
+                        label: 'Current Values',
+                        data: [data.glucose, data.cholesterol, data.creatinine * 100, data.urea],
+                        backgroundColor: [
+                            'rgba(255, 193, 7, 0.8)',
+                            'rgba(255, 87, 34, 0.8)',
+                            'rgba(76, 175, 80, 0.8)',
+                            'rgba(103, 58, 183, 0.8)'
+                        ],
+                        borderColor: [
+                            'rgba(255, 193, 7, 1)',
+                            'rgba(255, 87, 34, 1)',
+                            'rgba(76, 175, 80, 1)',
+                            'rgba(103, 58, 183, 1)'
+                        ],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Chemical Indicators'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+
+        function generateChemicalAnalysis(data) {
+            const analysisContainer = document.getElementById('chemicalAnalysis');
+            analysisContainer.innerHTML = '';
+
+            const analyses = [
+                {
+                    title: 'Hemoglobin Analysis',
+                    content: `Hemoglobin is an iron-containing protein that carries oxygen. The current value ${data.hemoglobin} g/dL indicates ${getHemoglobinAnalysis(data.hemoglobin)}`
+                },
+                {
+                    title: 'Glucose Analysis',
+                    content: `Glucose is the main sugar in blood. Level ${data.glucose} mg/dL means ${getGlucoseAnalysis(data.glucose)}`
+                },
+                {
+                    title: 'Kidney Function Analysis',
+                    content: `Creatinine (${data.creatinine} mg/dL) and Urea (${data.urea} mg/dL) indicate ${getKidneyAnalysis(data.creatinine, data.urea)}`
+                },
+                {
+                    title: 'Cholesterol Analysis',
+                    content: `Cholesterol level ${data.cholesterol} mg/dL indicates ${getCholesterolAnalysis(data.cholesterol)}`
+                }
+            ];
+
+            analyses.forEach(analysis => {
+                const analysisCard = document.createElement('div');
+                analysisCard.className = 'bg-blue-50 p-4 rounded-lg border border-blue-200';
+                analysisCard.innerHTML = `
+                    <h3 class="font-semibold text-blue-800 mb-2">${analysis.title}</h3>
+                    <p class="text-blue-700">${analysis.content}</p>
+                `;
+                analysisContainer.appendChild(analysisCard);
+            });
+        }
+
+        function generateRecommendations(data, age, gender) {
+            const recommendationsContainer = document.getElementById('recommendations');
+            recommendationsContainer.innerHTML = '';
+
+            const recommendations = [];
+
+            if (data.hemoglobin < normalRanges.hemoglobin.min) {
+                recommendations.push({
+                    type: 'warning',
+                    title: 'Low Hemoglobin',
+                    text: 'It is recommended to eat iron-rich foods such as spinach, red meat, and lentils.'
+                });
+            }
+
+            if (data.glucose > normalRanges.glucose.max) {
+                recommendations.push({
+                    type: 'danger',
+                    title: 'High Blood Sugar',
+                    text: 'Consult your doctor immediately, monitor your diet, and avoid sugars.'
+                });
+            }
+
+            if (data.cholesterol > normalRanges.cholesterol.max) {
+                recommendations.push({
+                    type: 'warning',
+                    title: 'High Cholesterol',
+                    text: 'Exercise and reduce saturated fats in your diet.'
+                });
+            }
+
+            if (data.creatinine > normalRanges.creatinine.max) {
+                recommendations.push({
+                    type: 'danger',
+                    title: 'High Creatinine',
+                    text: 'Consult a nephrologist and drink enough water.'
+                });
+            }
+
+            if (recommendations.length === 0) {
+                recommendations.push({
+                    type: 'success',
+                    title: 'Excellent Results',
+                    text: 'All results are within the normal range. Keep up the healthy lifestyle!'
+                });
+            }
+
+            recommendations.forEach(rec => {
+                const recCard = document.createElement('div');
+                const bgColor = rec.type === 'success' ? 'bg-green-50 border-green-200' : 
+                               rec.type === 'warning' ? 'bg-yellow-50 border-yellow-200' : 
+                               'bg-red-50 border-red-200';
+                const textColor = rec.type === 'success' ? 'text-green-800' : 
+                                 rec.type === 'warning' ? 'text-yellow-800' : 
+                                 'text-red-800';
+                const icon = rec.type === 'success' ? '✅' : 
+                            rec.type === 'warning' ? '⚠️' : '🚨';
+
+                recCard.className = `${bgColor} p-4 rounded-lg border`;
+                recCard.innerHTML = `
+                    <div class="flex items-start space-x-3">
+                        <span class="text-2xl">${icon}</span>
+                        <div>
+                            <h3 class="font-semibold ${textColor} mb-1">${rec.title}</h3>
+                            <p class="${textColor}">${rec.text}</p>
+                        </div>
+                    </div>
+                `;
+                recommendationsContainer.appendChild(recCard);
+            });
+        }
+
+        // Helper functions
+        function getStatus(value, normal) {
+            if (value < normal.min) return 'low';
+            if (value > normal.max) return 'high';
+            return 'normal';
+        }
+
+        function getStatusColor(status) {
+            return status === 'normal' ? 'border-green-500' : 
+                   status === 'low' ? 'border-blue-500' : 'border-red-500';
+        }
+
+        function getStatusIcon(status) {
+            return status === 'normal' ? '✅' : 
+                   status === 'low' ? '📉' : '📈';
+        }
+
+        function getStatusTextColor(status) {
+            return status === 'normal' ? 'text-green-600' : 
+                   status === 'low' ? 'text-blue-600' : 'text-red-600';
+        }
+
+        function getStatusText(status) {
+            return status === 'normal' ? 'Within normal range' : 
+                   status === 'low' ? 'Below normal range' : 'Above normal range';
+        }
+
+        function getEnglishName(key) {
+            const names = {
+                hemoglobin: 'Hemoglobin',
+                rbc: 'Red Blood Cells',
+                wbc: 'White Blood Cells',
+                platelets: 'Platelets',
+                glucose: 'Glucose',
+                cholesterol: 'Cholesterol',
+                creatinine: 'Creatinine',
+                urea: 'Urea'
+            };
+            return names[key] || key;
+        }
+
+        function getHemoglobinAnalysis(value) {
+            if (value < 12) return 'Possible anemia';
+            if (value > 16) return 'High level may indicate dehydration or other issues';
+            return 'Normal and healthy level';
+        }
+
+        function getGlucoseAnalysis(value) {
+            if (value < 70) return 'Low sugar, attention needed';
+            if (value > 100) return 'High sugar, may indicate pre-diabetes';
+            return 'Normal sugar level';
+        }
+
+        function getKidneyAnalysis(creatinine, urea) {
+            if (creatinine > 1.2 || urea > 20) return 'Possible impaired kidney function';
+            return 'Kidney function is normal';
+        }
+
+        function getCholesterolAnalysis(value) {
+            if (value > 240) return 'Very high, medical intervention needed';
+            if (value > 200) return 'High, needs dietary modification';
+            return 'Acceptable cholesterol level';
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            const bgColor = type === 'success' ? 'bg-green-500' : 'bg-red-500';
+            notification.className = `fixed top-4 right-4 ${bgColor} text-white px-6 py-3 rounded-lg shadow-lg z-50 transform transition-all duration-300`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
